@@ -1,6 +1,6 @@
 ### ESPHome CYD Smart Thermostat – Home Assistant Integration
 
-I've put together an ESPHome-based thermostat display using a Cheap Yellow Display (CYD) ESP32 with an ILI9341 touchscreen, integrated directly with Home Assistant.
+I've put together an ESPHome-based thermostat display using a Cheap Yellow Display (CYD) ESP32 with an ILI9341 touchscreen, integrated directly with Home Assistant. Note this is almost completely developed with A.I
 
 **Features include:**
 
