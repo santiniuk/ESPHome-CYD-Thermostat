@@ -13,7 +13,7 @@ substitutions:
   # Backlight brightness (percent)
   overnight_idle_brightness: "10"
   overnight_touch_brightness: "50"
-  daytime_idle_brightness: "50"
+  daytime_idle_brightness: "70"
   daytime_touch_brightness: "100"
 
   # Brightness schedule and screen timeout
