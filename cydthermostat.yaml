@@ -253,7 +253,7 @@ font:
   - file: "gfonts://Roboto"
     id: button_text_font
     size: 22
-    glyphs: 'HEATOF'
+    glyphs: 'HEATOFIDL'
 
   # Clock font (includes '-' for the "--:--" placeholder)
   - file: "gfonts://Roboto"
@@ -501,13 +501,20 @@ text_sensor:
               if (x == "off") return lv_color_hex(${off_colour});
               return lv_color_hex(${muted_text_colour});
 
-        # HEAT button colours
+        # HEAT button is orange while heating and matches the arc green when idle
         - lvgl.widget.update:
             id: thermostat_heat_button
             bg_color: !lambda |-
               if (x == "heating") return lv_color_hex(${heating_colour});
               if (x == "idle") return lv_color_hex(${idle_colour});
               return lv_color_hex(${button_background});
+
+        # Change the button text to IDLE when the thermostat is idle
+        - lvgl.label.update:
+            id: thermostat_heat_button_label
+            text: !lambda |-
+              if (x == "idle") return "IDLE";
+              return "HEAT";
 
         # OFF button turns blue when the thermostat is off
         - lvgl.widget.update:
@@ -901,6 +908,7 @@ lvgl:
 
             widgets:
               - label:
+                  id: thermostat_heat_button_label
                   text: "HEAT"
                   align: CENTER
                   text_font: button_text_font
