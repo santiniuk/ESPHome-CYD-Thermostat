@@ -727,6 +727,16 @@ lvgl:
             border_width: 0
             radius: 10
 
+            on_press:
+              - lvgl.widget.update:
+                  id: thermostat_minus_arrow
+                  text_color: 0x000000
+
+            on_release:
+              - lvgl.widget.update:
+                  id: thermostat_minus_arrow
+                  text_color: ${text_colour}
+
             on_short_click:
               - if:
                   condition:
@@ -791,6 +801,7 @@ lvgl:
 
             widgets:
               - label:
+                  id: thermostat_minus_arrow
                   text: "\U0000E5DB"
                   align: CENTER
                   text_font: button_arrow_font
@@ -807,6 +818,16 @@ lvgl:
             bg_color: ${button_background}
             border_width: 0
             radius: 10
+
+            on_press:
+              - lvgl.widget.update:
+                  id: thermostat_plus_arrow
+                  text_color: 0x000000
+
+            on_release:
+              - lvgl.widget.update:
+                  id: thermostat_plus_arrow
+                  text_color: ${text_colour}
 
             on_short_click:
               - if:
@@ -872,6 +893,7 @@ lvgl:
 
             widgets:
               - label:
+                  id: thermostat_plus_arrow
                   text: "\U0000E5D8"
                   align: CENTER
                   text_font: button_arrow_font
