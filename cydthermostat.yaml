@@ -14,7 +14,7 @@ substitutions:
   overnight_idle_brightness: "10"
   overnight_touch_brightness: "50"
   daytime_idle_brightness: "60"
-  daytime_touch_brightness: "100"
+  daytime_touch_brightness: "99"
 
   # Brightness schedule and screen timeout
   overnight_start_hour: "0"       # Midnight
