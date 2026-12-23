@@ -14,7 +14,7 @@ substitutions:
   overnight_idle_brightness: "10"
   overnight_touch_brightness: "50"
   daytime_idle_brightness: "60"
-  daytime_touch_brightness: "99"
+  daytime_touch_brightness: "100"
 
   # Brightness schedule and screen timeout
   overnight_start_hour: "0"       # Midnight
@@ -101,6 +101,12 @@ globals:
     type: bool
     restore_value: no
     initial_value: 'false'
+
+  # Automatically return to temperature after the humidity display timeout
+  - id: humidity_display_seconds
+    type: int
+    restore_value: no
+    initial_value: '0'
 
   # Locally tracked target, so rapid taps build on each other
   # instead of all using the last value reported by Home Assistant
@@ -365,6 +371,35 @@ time:
 
 # Toggle the clock separator every 500 ms (1 Hz flash cycle)
 interval:
+  # Return from humidity to temperature after 30 seconds
+  - interval: 1s
+    then:
+      - if:
+          condition:
+            lambda: return id(showing_humidity) && id(humidity_display_seconds) > 0;
+          then:
+            - lambda: |-
+                id(humidity_display_seconds)--;
+                if (id(humidity_display_seconds) <= 0) {
+                  id(showing_humidity) = false;
+                }
+            - if:
+                condition:
+                  lambda: return !id(showing_humidity);
+                then:
+                  - lvgl.label.update:
+                      id: thermostat_current_label
+                      text: !lambda |-
+                        float t = id(thermostat_current).state;
+                        if (isnan(t)) return "--.-°C";
+                        return str_sprintf("%.1f°C", t);
+                  - lvgl.label.update:
+                      id: main_reading_description
+                      text: "ROOM TEMPERATURE"
+                  - lvgl.widget.update:
+                      id: temperature_trend_label
+                      hidden: false
+
   - interval: 500ms
     then:
       - lambda: |-
@@ -656,6 +691,7 @@ lvgl:
             on_click:
               - lambda: |-
                   id(showing_humidity) = !id(showing_humidity);
+                  id(humidity_display_seconds) = id(showing_humidity) ? 30 : 0;
               - if:
                   condition:
                     lambda: return id(showing_humidity);
