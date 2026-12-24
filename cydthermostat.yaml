@@ -567,6 +567,15 @@ text_sensor:
                 if (x == "idle") return lv_color_hex(${idle_colour});
                 return lv_color_hex(${off_colour});
 
+        # Keep the marker centre matched to the arc colour
+        - lvgl.arc.update:
+            id: thermostat_arc
+            knob:
+              bg_color: !lambda |-
+                if (x == "heating") return lv_color_hex(${heating_colour});
+                if (x == "idle") return lv_color_hex(${idle_colour});
+                return lv_color_hex(${off_colour});
+
         # Heating symbol: visible only when heating
         - if:
             condition:
@@ -667,7 +676,9 @@ lvgl:
             min_value: 0
             max_value: 100
             value: 77
-            adjustable: false
+            # Enable the visual knob, but keep the arc non-interactive
+            adjustable: true
+            clickable: false
             start_angle: 135
             end_angle: 45
             arc_width: ${arc_thickness}
@@ -677,6 +688,18 @@ lvgl:
               arc_color: ${heating_colour}
               arc_width: ${arc_thickness}
               arc_rounded: true
+            # Small circular marker at the end of the coloured arc
+            knob:
+              bg_color: ${idle_colour}
+              bg_opa: COVER
+              border_color: 0xFFFFFF
+              border_opa: COVER
+              border_width: 2
+              radius: 50%
+              pad_left: 3
+              pad_right: 3
+              pad_top: 3
+              pad_bottom: 3
 
         # Current room temperature
         - label:
