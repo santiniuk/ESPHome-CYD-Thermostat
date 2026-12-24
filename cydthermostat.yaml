@@ -371,6 +371,23 @@ time:
 
 # Toggle the clock separator every 500 ms (1 Hz flash cycle)
 interval:
+  # Smoothly fade the HEATING status text while the thermostat is actively heating
+  - interval: 30ms
+    then:
+      - if:
+          condition:
+            lambda: return id(thermostat_hvac_action).state == "heating";
+          then:
+            - lvgl.widget.update:
+                id: thermostat_status_label
+                text_color: !lambda |-
+                  const float phase = (millis() % 2400) / 2400.0f;
+                  const float pulse = 0.5f - 0.5f * cosf(phase * 2.0f * 3.14159265f);
+                  const int r = (int)(102.0f + (255.0f - 102.0f) * pulse);
+                  const int g = (int)(45.0f + (112.0f - 45.0f) * pulse);
+                  const int b = (int)(13.0f + (32.0f - 13.0f) * pulse);
+                  return lv_color_hex((r << 16) | (g << 8) | b);
+
   # Return from humidity to temperature after 30 seconds
   - interval: 1s
     then:
